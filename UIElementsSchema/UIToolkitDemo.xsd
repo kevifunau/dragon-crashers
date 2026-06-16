@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="UIToolkitDemo" elementFormDefault="qualified" targetNamespace="UIToolkitDemo" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="UnityEngine.UIElements.xsd" namespace="UnityEngine.UIElements" />
+  <xs:complexType name="AnimatedTextBindingType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element xmlns:q1="UnityEngine.UIElements" ref="q1:VisualElement" />
+    </xs:choice>
+    <xs:attribute name="property" type="xs:string" />
+    <xs:attribute default="OnSourceChanged" name="update-trigger" xmlns:q2="UnityEngine.UIElements" type="q2:BindingUpdateTriggerType" />
+    <xs:anyAttribute processContents="lax" />
+  </xs:complexType>
+  <xs:element name="AnimatedTextBinding" type="tns:AnimatedTextBindingType" />
+  <xs:complexType name="AspectRatioElementType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="UnityEngine.UIElements" base="q3:VisualElementType">
+        <xs:choice />
+        <xs:attribute default="16" name="width" type="xs:int" />
+        <xs:attribute default="9" name="height" type="xs:int" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AspectRatioElement" xmlns:q4="UnityEngine.UIElements" substitutionGroup="q4:VisualElement" type="tns:AspectRatioElementType" />
+  <xs:complexType name="HealthBarComponentType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q5="UnityEngine.UIElements" base="q5:VisualElementType">
+        <xs:choice />
+        <xs:attribute name="health-bar-title" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="HealthBarComponent" xmlns:q6="UnityEngine.UIElements" substitutionGroup="q6:VisualElement" type="tns:HealthBarComponentType" />
+  <xs:complexType name="RadialProgressType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q7="UnityEngine.UIElements" base="q7:VisualElementType">
+        <xs:choice />
+        <xs:attribute default="rgb(0, 0, 0)" name="track-color" type="xs:string" />
+        <xs:attribute default="rgb(255, 0, 0)" name="progress-color" type="xs:string" />
+        <xs:attribute default="0" name="progress" type="xs:float" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RadialProgress" xmlns:q8="UnityEngine.UIElements" substitutionGroup="q8:VisualElement" type="tns:RadialProgressType" />
+</xs:schema>

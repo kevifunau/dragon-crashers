@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="MyUILibrary" elementFormDefault="qualified" targetNamespace="MyUILibrary" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="UnityEngine.UIElements.xsd" namespace="UnityEngine.UIElements" />
+  <xs:complexType name="SlideToggleType">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="UnityEngine.UIElements" base="q1:BindableElementType">
+        <xs:choice />
+        <xs:attribute name="label" type="xs:string" />
+        <xs:attribute default="false" name="value" type="xs:boolean" />
+        <xs:attribute default="false" name="IsOn" type="xs:boolean" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SlideToggle" xmlns:q2="UnityEngine.UIElements" substitutionGroup="q2:BindableElement" type="tns:SlideToggleType" />
+</xs:schema>
